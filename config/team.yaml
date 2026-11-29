@@ -1,0 +1,15 @@
+# Roles, loaded annual cost (EUR) and what each unlocks. Hiring order is computed, not chosen by hand.
+roles:
+  platform_lead:      {cost: 165000, unlocks: [fleet]}
+  mlops_engineer:     {cost: 120000, unlocks: [fleet, registry]}
+  sre:                {cost: 115000, unlocks: [fleet]}
+  applied_ml_asr:     {cost: 125000, unlocks: [asr]}
+  applied_ml_mt:      {cost: 125000, unlocks: [mt]}
+  applied_ml_tts:     {cost: 130000, unlocks: [tts]}
+  data_engineer:      {cost: 110000, unlocks: [registry]}
+  integration_engineer: {cost: 105000, unlocks: [integration]}
+needs:                # roles a self-hosted service cannot run without
+  asr: [platform_lead, mlops_engineer, sre, applied_ml_asr, integration_engineer]
+  mt: [platform_lead, mlops_engineer, sre, applied_ml_mt, integration_engineer]
+  tts: [platform_lead, mlops_engineer, sre, applied_ml_tts, data_engineer, integration_engineer]
+locations: {germany: 0.75, us: 0.25}

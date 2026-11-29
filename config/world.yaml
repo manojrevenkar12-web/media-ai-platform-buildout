@@ -1,0 +1,31 @@
+# Hidden truth of the simulated localisation business. Only src/mapb/world and src/mapb/lab read this file.
+days: 28
+services: [asr, mt, tts]
+contents: [drama, documentary, animation, reality, sports]
+quality:                    # true quality 0-100 = base + language offset + content offset (+ small cell noise)
+  base: {vendor: {asr: 88, mt: 84, tts: 86}, api_b: {asr: 84, mt: 82, tts: 80}, open: {asr: 85, mt: 80, tts: 78},
+         tuned: {asr: 90, mt: 86, tts: 84}}
+  language:                 # offset by option and target language
+    vendor: {de: 0, fr: 0, es: 1, it: 0, ja: -2, pl: -1, ko: -3, ar: -2}
+    api_b:  {de: 1, fr: 1, es: 1, it: 0, ja: -8, pl: 0, ko: -9, ar: -6}
+    open:   {de: 2, fr: 2, es: 3, it: 1, ja: -9, pl: -2, ko: -12, ar: -10}
+    tuned:  {de: 2, fr: 2, es: 3, it: 2, ja: -1}
+  content: {asr: {drama: 0, documentary: 2, animation: 1, reality: -6, sports: -8},
+            mt: {drama: -2, documentary: 1, animation: 0, reality: -3, sports: -1},
+            tts: {drama: -4, documentary: 2, animation: -1, reality: -2, sports: 0}}
+  cell_noise_sd: 1.5
+rater_noise_sd: 8.0          # a human rating of one sample
+load:
+  jobs_per_hour: 18
+  daily_shape: [0.4, 0.3, 0.3, 0.3, 0.4, 0.6, 0.9, 1.2, 1.4, 1.5, 1.5, 1.4, 1.3, 1.4, 1.5, 1.5, 1.4, 1.2, 1.0, 0.9, 0.8, 0.7, 0.6, 0.5]
+  minutes: {mean: 34, sd: 18}
+  dubbing_share: 0.35
+  rush_share: 0.08
+  deadline_hours: {subtitle: [24, 72], dubbing: [72, 168], rush: [6, 12]}
+  content_mix: {drama: 0.35, documentary: 0.2, animation: 0.15, reality: 0.2, sports: 0.1}
+splits:
+  dev:     {seeds: [1, 2], languages: {de: 0.3, fr: 0.2, es: 0.2, it: 0.1, ja: 0.2}, spikes: []}
+  heldout:
+    seeds: [31, 32, 33]
+    languages: {de: 0.25, fr: 0.15, pl: 0.2, ko: 0.2, ar: 0.2}
+    spikes: [{from_day: 14, to_day: 17, factor: 3.0}]   # a studio season drop

@@ -1,0 +1,27 @@
+# Public prices, fleet and operating settings. Business settings, not code.
+prices:
+  vendor: {asr: 0.60, mt: 0.90, tts: 2.40}     # EUR per media minute, current third-party vendor
+  api_b:  {asr: 0.25, mt: 0.40, tts: 1.20}     # EUR per media minute, alternative commercial API
+api_capacity_minutes_per_hour: {vendor: 30000, api_b: 20000}
+gpu:
+  eur_per_hour: 2.40
+  seconds_per_media_minute: {asr: 30, mt: 15, tts: 90}
+  provision_lag_hours: 1
+  min_gpus: 4
+  max_gpus: 400
+  target_utilisation: 0.75
+post_edit:                                      # human post-editing minutes per media minute per quality point below 100
+  per_point: {asr: 0.06, mt: 0.12, tts: 0.08}
+  linguist_eur_per_hour: 45
+evaluation:
+  samples_per_cell: 20                          # flat plan: human-rated samples per service, option, language, content
+  initial: 20                                   # adaptive plan: start every cell here ...
+  batch: 40                                     # ... then rate this many more where a decision is open
+  max_samples: 320                              # ... up to this many per cell
+  value_multiple: 20                            # ... only while the saving at stake is 20x the batch's cost
+  eur_per_sample: 6
+  non_inferiority_margin: 1.5                   # an option replaces the vendor only if proven at most this much worse
+tuned_languages: [de, fr, es, it, ja]           # where fine-tuned models already exist
+vendor_contract:
+  minimum_annual_eur: 2400000
+  notice_days: 90

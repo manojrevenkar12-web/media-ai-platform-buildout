@@ -1,0 +1,374 @@
+{
+ "designs": {
+  "cheapest_api": {
+   "annual_run_rate_eur": 21892959.5,
+   "eur_per_media_minute": 4.1865,
+   "eval_per_min": 0.0,
+   "eval_samples": 0,
+   "fees_per_min": 1.073,
+   "gpu_per_min": 0.0,
+   "gpu_utilisation": null,
+   "label": "Cheapest API for every service",
+   "late_share": 0.0,
+   "media_minutes": 401181,
+   "peak_gpus": 0,
+   "post_edit_hours_per_1k_min": 69.2,
+   "post_edit_per_min": 3.113,
+   "regressed_share": 0.793,
+   "rush_late_share": 0.0,
+   "team_per_min": 0.0
+  },
+  "platform": {
+   "annual_run_rate_eur": 13967069.5,
+   "eur_per_media_minute": 2.671,
+   "eval_per_min": 0.1925,
+   "eval_samples": 12860,
+   "fees_per_min": 0.2795,
+   "gpu_per_min": 0.057,
+   "gpu_utilisation": 0.77,
+   "label": "Platform: eval-gated routing, autoscaling, deadline-first scheduling",
+   "late_share": 0.0,
+   "media_minutes": 401181,
+   "peak_gpus": 25.5,
+   "post_edit_hours_per_1k_min": 43.35,
+   "post_edit_per_min": 1.9515,
+   "regressed_share": 0.0,
+   "rush_late_share": 0.0,
+   "team_per_min": 0.1905
+  },
+  "platform_fifo": {
+   "annual_run_rate_eur": 13967069.5,
+   "eur_per_media_minute": 2.671,
+   "eval_per_min": 0.1925,
+   "eval_samples": 12860,
+   "fees_per_min": 0.2795,
+   "gpu_per_min": 0.057,
+   "gpu_utilisation": 0.77,
+   "label": "Platform, first come first served (ablation)",
+   "late_share": 0.0,
+   "media_minutes": 401181,
+   "peak_gpus": 25.5,
+   "post_edit_hours_per_1k_min": 43.35,
+   "post_edit_per_min": 1.9515,
+   "regressed_share": 0.0,
+   "rush_late_share": 0.0,
+   "team_per_min": 0.1905
+  },
+  "platform_flat_eval": {
+   "annual_run_rate_eur": 19049160.5,
+   "eur_per_media_minute": 3.642,
+   "eval_per_min": 0.0895,
+   "eval_samples": 6000,
+   "fees_per_min": 1.2505,
+   "gpu_per_min": 0.034,
+   "gpu_utilisation": 0.748,
+   "label": "Platform, same 20 ratings in every cell (ablation)",
+   "late_share": 0.0,
+   "media_minutes": 401181,
+   "peak_gpus": 15,
+   "post_edit_hours_per_1k_min": 46.2,
+   "post_edit_per_min": 2.0775,
+   "regressed_share": 0.0,
+   "rush_late_share": 0.0,
+   "team_per_min": 0.1905
+  },
+  "platform_no_gating": {
+   "annual_run_rate_eur": 12646516,
+   "eur_per_media_minute": 2.4185,
+   "eval_per_min": 0.1925,
+   "eval_samples": 12860,
+   "fees_per_min": 0.0,
+   "gpu_per_min": 0.066,
+   "gpu_utilisation": 0.774,
+   "label": "Platform, routing on point estimates (ablation)",
+   "late_share": 0.0,
+   "media_minutes": 401181,
+   "peak_gpus": 29.5,
+   "post_edit_hours_per_1k_min": 43.8,
+   "post_edit_per_min": 1.9695,
+   "regressed_share": 0.0343,
+   "rush_late_share": 0.0,
+   "team_per_min": 0.1905
+  },
+  "platform_static_fleet": {
+   "annual_run_rate_eur": 13982962.5,
+   "eur_per_media_minute": 2.6735,
+   "eval_per_min": 0.1925,
+   "eval_samples": 12860,
+   "fees_per_min": 0.2795,
+   "gpu_per_min": 0.0605,
+   "gpu_utilisation": 0.7315,
+   "label": "Platform, fixed fleet sized to the first week's average (ablation)",
+   "late_share": 0.0,
+   "media_minutes": 401181,
+   "peak_gpus": 15,
+   "post_edit_hours_per_1k_min": 43.35,
+   "post_edit_per_min": 1.9515,
+   "regressed_share": 0.0,
+   "rush_late_share": 0.0,
+   "team_per_min": 0.1905
+  },
+  "self_host_all": {
+   "annual_run_rate_eur": 11631776,
+   "eur_per_media_minute": 2.2245,
+   "eval_per_min": 0.0,
+   "eval_samples": 0,
+   "fees_per_min": 0.0,
+   "gpu_per_min": 0.0705,
+   "gpu_utilisation": 0.7265,
+   "label": "Self-host everything on a fixed fleet",
+   "late_share": 0.0,
+   "media_minutes": 401181,
+   "peak_gpus": 17.5,
+   "post_edit_hours_per_1k_min": 43.6,
+   "post_edit_per_min": 1.9635,
+   "regressed_share": 0.0302,
+   "rush_late_share": 0.0,
+   "team_per_min": 0.1905
+  },
+  "vendor_only": {
+   "annual_run_rate_eur": 25442244,
+   "eur_per_media_minute": 4.865,
+   "eval_per_min": 0.0,
+   "eval_samples": 0,
+   "fees_per_min": 2.3465,
+   "gpu_per_min": 0.0,
+   "gpu_utilisation": null,
+   "label": "Status quo: everything through the current vendor",
+   "late_share": 0.0,
+   "media_minutes": 401181,
+   "peak_gpus": 0,
+   "post_edit_hours_per_1k_min": 55.95,
+   "post_edit_per_min": 2.519,
+   "regressed_share": 0.0,
+   "rush_late_share": 0.0,
+   "team_per_min": 0.0
+  }
+ },
+ "languages": [
+  "de",
+  "fr",
+  "es",
+  "it",
+  "ja"
+ ],
+ "platform_first_seed": {
+  "scorecard": [
+   {
+    "call": "build: self-host fine-tuned model (100% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.687,
+    "evaluate_more": [],
+    "lang": "de",
+    "minutes": 119137,
+    "service": "asr"
+   },
+   {
+    "call": "build: self-host fine-tuned model (100% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.518,
+    "evaluate_more": [],
+    "lang": "de",
+    "minutes": 119137,
+    "service": "mt"
+   },
+   {
+    "call": "build: self-host fine-tuned model (72% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.518,
+    "evaluate_more": [],
+    "lang": "de",
+    "minutes": 41821,
+    "service": "tts"
+   },
+   {
+    "call": "build: self-host fine-tuned model (85% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.669,
+    "evaluate_more": [],
+    "lang": "fr",
+    "minutes": 81146,
+    "service": "asr"
+   },
+   {
+    "call": "build: self-host fine-tuned model (100% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.522,
+    "evaluate_more": [],
+    "lang": "fr",
+    "minutes": 81146,
+    "service": "mt"
+   },
+   {
+    "call": "build: self-host fine-tuned model (61% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.458,
+    "evaluate_more": [
+     "drama"
+    ],
+    "lang": "fr",
+    "minutes": 28369,
+    "service": "tts"
+   },
+   {
+    "call": "build: self-host fine-tuned model (91% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.736,
+    "evaluate_more": [],
+    "lang": "es",
+    "minutes": 76598,
+    "service": "asr"
+   },
+   {
+    "call": "build: self-host fine-tuned model (100% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.509,
+    "evaluate_more": [],
+    "lang": "es",
+    "minutes": 76598,
+    "service": "mt"
+   },
+   {
+    "call": "build: self-host fine-tuned model (100% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.736,
+    "evaluate_more": [],
+    "lang": "es",
+    "minutes": 27074,
+    "service": "tts"
+   },
+   {
+    "call": "build: self-host fine-tuned model (100% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.621,
+    "evaluate_more": [],
+    "lang": "it",
+    "minutes": 40407,
+    "service": "asr"
+   },
+   {
+    "call": "build: self-host fine-tuned model (100% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.489,
+    "evaluate_more": [],
+    "lang": "it",
+    "minutes": 40407,
+    "service": "mt"
+   },
+   {
+    "call": "keep the vendor (66% of minutes)",
+    "choice": "vendor",
+    "estimated_saving_share": 0.253,
+    "evaluate_more": [
+     "sports",
+     "drama"
+    ],
+    "lang": "it",
+    "minutes": 13176,
+    "service": "tts"
+   },
+   {
+    "call": "build: self-host fine-tuned model (100% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.608,
+    "evaluate_more": [],
+    "lang": "ja",
+    "minutes": 80776,
+    "service": "asr"
+   },
+   {
+    "call": "build: self-host fine-tuned model (100% of minutes)",
+    "choice": "tuned",
+    "estimated_saving_share": 0.513,
+    "evaluate_more": [],
+    "lang": "ja",
+    "minutes": 80776,
+    "service": "mt"
+   },
+   {
+    "call": "keep the vendor (52% of minutes)",
+    "choice": "vendor",
+    "estimated_saving_share": 0.343,
+    "evaluate_more": [
+     "drama"
+    ],
+    "lang": "ja",
+    "minutes": 30209,
+    "service": "tts"
+   }
+  ],
+  "self_hosted": [
+   "asr",
+   "mt",
+   "tts"
+  ],
+  "team": {
+   "annual_cost": 995000,
+   "hires": [
+    {
+     "cost": 165000,
+     "location": "germany",
+     "role": "platform_lead",
+     "start_month": 1
+    },
+    {
+     "cost": 120000,
+     "location": "germany",
+     "role": "mlops_engineer",
+     "start_month": 1
+    },
+    {
+     "cost": 115000,
+     "location": "germany",
+     "role": "sre",
+     "start_month": 2
+    },
+    {
+     "cost": 110000,
+     "location": "germany",
+     "role": "data_engineer",
+     "start_month": 2
+    },
+    {
+     "cost": 125000,
+     "location": "germany",
+     "role": "applied_ml_mt",
+     "start_month": 3
+    },
+    {
+     "cost": 105000,
+     "location": "germany",
+     "role": "integration_engineer",
+     "start_month": 3
+    },
+    {
+     "cost": 125000,
+     "location": "us",
+     "role": "applied_ml_asr",
+     "start_month": 4
+    },
+    {
+     "cost": 130000,
+     "location": "us",
+     "role": "applied_ml_tts",
+     "start_month": 4
+    }
+   ]
+  },
+  "vendor_exit": {
+   "advice": "Projected vendor spend falls below the EUR 2,400,000 minimum: renegotiate to a usage-based tier at least 90 days before renewal, then move traffic in phases (shadow, 10%, 50%, 100% per language) once each cell is proven.",
+   "annual_vendor_after": 1473366,
+   "annual_vendor_before": 12183851,
+   "vendor_share": {
+    "asr": 0.0,
+    "mt": 0.0,
+    "tts": 0.335
+   }
+  }
+ },
+ "seeds": [
+  1,
+  2
+ ],
+ "split": "dev"
+}

@@ -1,0 +1,31 @@
+[project]
+name = "media-ai-platform-buildout"
+version = "0.1.0"
+description = "AI platform for media localisation: MT/ASR/TTS on a shared GPU fleet, eval-gated routing, build-buy decisions, vendor exit and team plan."
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+mapb = "mapb.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["pipeline: runs a full simulated world (seconds)"]
